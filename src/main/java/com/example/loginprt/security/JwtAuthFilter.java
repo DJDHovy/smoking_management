@@ -28,7 +28,7 @@ public class JwtAuthFilter extends OncePerRequestFilter {
 
         String path = req.getServletPath();
 
-        // ✅ /api/auth/** (로그인, 구글 로그인 등) 엔드포인트는 무조건 통과
+        // 로그인/헬스 등 공개 엔드포인트는 JWT 검사 생략
         if (path.startsWith("/api/auth/") || path.startsWith("/actuator/")) {
             chain.doFilter(req, res);
             return;
@@ -36,26 +36,25 @@ public class JwtAuthFilter extends OncePerRequestFilter {
 
         String authHeader = req.getHeader(HttpHeaders.AUTHORIZATION);
 
-        // ✅ Authorization 헤더 없으면 그냥 패스 (익명 유저로 처리)
+        // Authorization 헤더가 없으면 익명으로 통과
         if (!StringUtils.hasText(authHeader) || !authHeader.startsWith("Bearer ")) {
             chain.doFilter(req, res);
             return;
         }
 
-        // ✅ JWT 파싱 및 유저 세팅
         String token = authHeader.substring(7);
         try {
-            String subject = jwtUtil.extractSubject(token); // 토큰에서 사용자 식별자 추출
+            String subject = jwtUtil.extractSubject(token); // username/email 등
             var userDetails = userDetailsService.loadUserByUsername(subject);
 
-            var auth = new UsernamePasswordAuthenticationToken(
+            var authentication = new UsernamePasswordAuthenticationToken(
                     userDetails, null, userDetails.getAuthorities()
             );
-            auth.setDetails(new WebAuthenticationDetailsSource().buildDetails(req));
-            SecurityContextHolder.getContext().setAuthentication(auth);
+            authentication.setDetails(new WebAuthenticationDetailsSource().buildDetails(req));
+            SecurityContextHolder.getContext().setAuthentication(authentication);
+
         } catch (JwtException | IllegalArgumentException e) {
-            // 잘못된/만료된 토큰이면 인증 세팅 안 하고 그냥 통과
-            // SecurityConfig에서 최종적으로 401 처리
+            // 잘못된/만료 토큰이면 인증 미설정 -> 이후 Security가 401 처리
         }
 
         chain.doFilter(req, res);

@@ -35,12 +35,17 @@ public class SecurityConfig {
                 .cors(Customizer.withDefaults())
                 .sessionManagement(sm -> sm.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .exceptionHandling(eh -> eh.authenticationEntryPoint(new RestAuthEntryPoint()))
-                .authorizeHttpRequests(reg -> reg
+                .authorizeHttpRequests(auth -> auth
                         .requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
-                        // 🔽 기존 "/actuator/health" → 아래 두 줄로 교체
                         .requestMatchers("/actuator/health/**", "/actuator/info").permitAll()
-                        // 필요시 통째로 열고 싶으면: .requestMatchers("/actuator/**").permitAll()
-                        .requestMatchers("/api/auth/**").permitAll()
+                        // 🔑 로그인/회원가입 계열을 전부 허용
+                        .requestMatchers(
+                                "/auth/**",
+                                "/api/auth/**",
+                                "/api/v1/auth/**",
+                                "/login",
+                                "/user/login"
+                        ).permitAll()
                         .anyRequest().authenticated()
                 )
                 .addFilterBefore(jwtFilter, UsernamePasswordAuthenticationFilter.class);
