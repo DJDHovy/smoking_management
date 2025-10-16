@@ -22,7 +22,7 @@ public class AppController {
      * [추가] 홈(예시) — 세션 없으면 401, 있으면 200
      * GET /app/home
      */
-    @GetMapping("/home")
+    @GetMapping("/homeeee")
     public ResponseEntity<?> home(HttpServletRequest request) {
         HttpSession session = request.getSession(false);
         if (session == null) {
