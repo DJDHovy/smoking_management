@@ -9,9 +9,13 @@ import software.amazon.awssdk.regions.Region;
 import software.amazon.awssdk.services.s3.S3Client;
 import software.amazon.awssdk.services.s3.S3Configuration;
 import software.amazon.awssdk.services.s3.presigner.S3Presigner;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import java.net.URI;
 
+
 @Configuration
+@ConditionalOnProperty(prefix = "app.s3", name = "enabled", havingValue = "true")
+
 public class S3Config {
 
     @Value("${s3.endpoint}") private String endpoint;      // ex) http://minio:9000

@@ -18,13 +18,14 @@ import software.amazon.awssdk.services.s3.model.NoSuchKeyException;
 import software.amazon.awssdk.services.s3.model.PutObjectRequest;
 import software.amazon.awssdk.services.s3.presigner.S3Presigner;
 import software.amazon.awssdk.services.s3.presigner.model.PutObjectPresignRequest;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 
 import java.net.URL;
 import java.time.Duration;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.*;
-
+@ConditionalOnProperty(value = "app.s3.enabled", havingValue = "true")
 @RestController
 @RequestMapping("/api/files")
 @RequiredArgsConstructor

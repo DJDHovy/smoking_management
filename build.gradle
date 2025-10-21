@@ -23,22 +23,24 @@ dependencies {
     implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
     implementation 'org.springframework.boot:spring-boot-starter-validation'
     implementation 'org.springframework.boot:spring-boot-starter-actuator'
+    implementation 'org.springframework.boot:spring-boot-starter-oauth2-client'
 
     // JWT
     implementation 'io.jsonwebtoken:jjwt-api:0.11.5'
     runtimeOnly   'io.jsonwebtoken:jjwt-impl:0.11.5'
     runtimeOnly   'io.jsonwebtoken:jjwt-jackson:0.11.5'
 
-    // S3 SDK (BOM을 먼저 선언하고 모듈은 버전 생략)
+    // AWS S3 (원하시면 유지, 미사용이면 주석 처리 OK)
     implementation(platform("software.amazon.awssdk:bom:2.25.67"))
     implementation("software.amazon.awssdk:s3")
+    implementation("software.amazon.awssdk:s3-transfer-manager")
 
-    // 메일, 유틸
+    // Mail & utils
     implementation 'org.springframework.boot:spring-boot-starter-mail'
     implementation 'commons-codec:commons-codec:1.16.0'
 
     // DB
-    runtimeOnly 'com.mysql:mysql-connector-j'
+    runtimeOnly 'com.mysql:mysql-connector-j'   // 8.x 최신으로 자동 선택
 
     // Lombok
     compileOnly 'org.projectlombok:lombok:1.18.34'
@@ -49,5 +51,3 @@ dependencies {
 }
 
 tasks.named('test') { useJUnitPlatform() }
-
-

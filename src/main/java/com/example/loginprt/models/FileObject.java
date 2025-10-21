@@ -13,7 +13,6 @@ public class FileObject {
     @Id @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    // FK → users.id
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "owner_user_id", nullable = false,
             foreignKey = @ForeignKey(name = "fk_files_user"))
@@ -23,32 +22,24 @@ public class FileObject {
     private String objectKey;
 
     @Column(name = "provider", nullable = false, length = 16)
-    private String provider; // MINIO / S3 / LOCAL
+    private String provider;
 
     @Column(name = "bucket", nullable = false, length = 128)
     private String bucket;
 
-    @Column(name = "original_name")
     private String originalName;
-
-    @Column(name = "content_type")
     private String contentType;
-
-    @Column(name = "size_bytes")
     private Long sizeBytes;
 
     @Column(name = "sha256_hex", length = 64)
     private String sha256Hex;
 
-    @Column(name = "width_px")
     private Integer widthPx;
-
-    @Column(name = "height_px")
     private Integer heightPx;
-
-    @Column(name = "taken_at")
     private LocalDateTime takenAt;
 
+    // ✅ 오직 '이' 필드 한 줄에만 @Builder.Default + 초기값을 함께 둡니다.
+    @Builder.Default
     @Column(name = "is_public", nullable = false)
     private Boolean isPublic = false;
 
@@ -58,6 +49,5 @@ public class FileObject {
     @Column(name = "updated_at", insertable = false, updatable = false)
     private LocalDateTime updatedAt;
 
-    @Column(name = "deleted_at")
     private LocalDateTime deletedAt;
 }
