@@ -1,0 +1,11 @@
+﻿**/build/
+**/.gradle/
+.gradle/
+build/
+**/*.log
+*.iml
+.idea/
+.vscode/
+*.tmp
+*.swp
+.DS_Store
