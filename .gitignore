@@ -35,3 +35,13 @@ out/
 
 ### VS Code ###
 .vscode/
+
+### Security & Secrets ###
+# Environment files with sensitive data
+.env*
+!.env.example
+
+# K8s files with real secrets
+k8s/secrets-template.yaml
+
+# Properties with sensitive data (none now)
